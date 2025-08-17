@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Advanced html form for time management and learning planning">
+    <meta name="keywords" content="web design, accessibility, SEO, HTML5, semantic web, time management">
+    <meta name="author" content="Michael">
+    <title>Beautiful Start - Learning Planner</title>
+    <style>
+        body {
+            background-image: linear-gradient(rgba(0, 0, 100, 0.5), rgba(0, 0, 100, 0.5)), url('https://images.pexels.com/photos/17808485/pexels-photo-17808485.jpeg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        
+        header, footer {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.pexels.com/photos/159866/books-book-pages-read-literature-159866.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 20px 0 0;
+        }
+        
+        nav ul li {
+            display: inline-block;
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .content {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            margin: 30px auto;
+            border-radius: 8px;
+            max-width: 1000px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #4a6fa5;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        tr:hover {
+            background-color: #e6f2ff;
+        }
+        
+        caption {
+            caption-side: bottom;
+            font-style: italic;
+            margin-top: 10px;
+            color: #666;
+        }
+        
+        dl {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 30px auto;
+        }
+        
+        dt {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-top: 15px;
+            font-size: 1.2em;
+            padding-left: 10px;
+            border-left: 4px solid #4a6fa5;
+        }
+        
+        dd {
+            margin-left: 30px;
+            color: #555;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        dd:last-child {
+            border-bottom: none;
+        }
+        
+        form {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px auto;
+            max-width: 600px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        
+        button {
+            background-color: #4a6fa5;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #3a5a80;
+        }
+        
+        footer {
+            margin-top: 40px;
+        }
+        
+        footer p {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul li {
+                display: block;
+                margin: 10px 0;
+            }
+            
+            table {
+                font-size: 0.9em;
+            }
+              .media-container {
+            margin: 30px auto;
+            text-align: center;
+        }
+        
+        video, audio {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .video-wrapper {
+            background: rgba(0,0,0,0.05);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        
+        .audio-wrapper {
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px auto;
+            max-width: 500px;
+        }
+        }
+        .video-content {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            margin: 30px auto;
+            border-radius: 8px;
+            max-width: 1000px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>A Beautiful Start</h1>
+        <p>Everything great starts as a fragile thing.</p>
+        <nav>
+            <ul>
+                <li><a href="#services">Our services</a></li>
+                <li><a href="#about">About us</a></li>
+                <li><a href="#contact">Contact us</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="content">
+        <h2>Learning Plan</h2>
+        <ol type="1">
+            <li>Things to learn
+                <ol type='i'>
+                    <li>Python programming</li>
+                    <li>HTML5 & CSS</li>
+                    <li>Database fundamentals</li>
+                </ol>
+            </li>
+            <li>What to practice
+                <ol type='a'>
+                    <li>Python coding exercises</li>
+                    <li>Building web pages</li>
+                    <li>SQL queries</li>
+                </ol>
+            </li>
+        </ol>
+        
+        <h3>Projects I must work on</h3>
+        <ul>
+            <li>Home website</li>
+            <li>Professional portfolio</li>
+            <li>Learning management system</li>
+        </ul>
+        
+        <p>To excel in what one is doing, proper planning and concise organization are essential. That's the aim, and that's the game.</p>
+        
+        <h3>Weekly Schedule</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Module</th>
+                    <th>Week</th>
+                    <th>Mon</th>
+                    <th>Tue</th>
+                    <th>Thu</th>
+                    <th>Fri</th>
+                    <th>Assignment</th>
+                    <th>Due by</th>
+                    <th>Additional Assignment</th>
+                    <th>Projects</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Web Development</td>
+                    <td>1</td>
+                    <td>Yes</td>
+                    <td>No</td>
+                    <td>Yes</td>
+                    <td>Yes</td>
+                    <td>Create HTML form with multimedia</td>
+                    <td>Mon 4th</td>
+                    <td>None</td>
+                    <td>Form different tables</td>
+                </tr>
+                <tr>
+                    <td>Python</td>
+                    <td>1</td>
+                    <td>Yes</td>
+                    <td>Yes</td>
+                    <td>No</td>
+                    <td>Yes</td>
+                    <td>Create lists, tuples</td>
+                    <td>Tue 5th</td>
+                    <td>Yes</td>
+                    <td>Create simple program</td>
+                </tr>
+                <tr>
+                    <td>Database</td>
+                    <td>1</td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>None</td>
+                    <td>None</td>
+                    <td>None</td>
+                    <td>None</td>
+                </tr>
+            </tbody>
+            <caption>Update your schedule before the week starts</caption>
+        </table>
+        
+        <h3>Terminology</h3>
+        <dl>
+            <dt>Web</dt>
+            <dd>Web development - creating websites and web applications</dd>
+            <dt>Py</dt>
+            <dd>Python - a versatile programming language</dd>
+            <dt>DB</dt>
+            <dd>Database - organized collection of structured information</dd>
+        </dl>
+        
+        <form>
+            <h3>Important Notes</h3>
+            <textarea name="stick-note" rows="7" placeholder="Important to note that..."></textarea>
+        </form>
+    </div>
+    
+    <div class="content">
+        <h2>Sign Up for Personalized Planner</h2>
+        <form id="signup-form">
+            <label for="first-name">First Name</label>
+            <input type="text" id="first-name" name="first-name" placeholder="Your first name" minlength="3" maxlength="20" required>
+            
+            <label for="last-name">Last Name</label>
+            <input type="text" id="last-name" name="last-name" placeholder="Your last name" minlength="3" maxlength="20" required>
+            
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+            
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Create password" 
+                   pattern="[A-Za-z0-9]{8,}" 
+                   title="Password should contain only letters and numbers (minimum 8 characters)" required>
+            
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    <div class=""content video-wrapper">
+        <h2>Celebration moment</h2>
+        <p>Watch this video to celebrate your achievements:</p>
+        <div class="media-container</div>
+            <video src="mutimedia/celebration.mp4" style ="width:50px; height:40px;" controls muted autoplay loop>
+                Your browser does not support the video tag. Here's a <a href="mutimedia/celebration.mp4">link to the video</a> instead.
+
+    </div>
+    
+     <div class="content audio-wrapper">
+        <h2>Focus Music</h2>
+        <p>Play this background music to help you concentrate while studying:</p>
+        <div class="media-container">
+            <audio controls>
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                Your browser doesn't support the audio element. Here's a <a href="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">link to the audio</a> instead.
+            </audio>
+            <p><small>Sample music from SoundHelix</small></p>
+        </div>
+
+    <div>
+        <h4>You have finished the weeks</h4>
+    </div>
+    <footer>
+        <h3><em>About This Website</em></h3>
+        <p>The website was created after experiencing difficulties managing physical classes and time across multiple demanding modules. As an African student, keeping up with deadlines can be particularly challenging when all courses require 100% commitment. This platform serves as a digital bicycle in your academic marathon, helping you organize assignments, track due dates, and manage your learning journey more effectively.</p>
+    </footer>
+</body>
+</html>
